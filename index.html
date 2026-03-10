@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Area Converter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+padding:30px;
+background:#f2f2f2;
+}
+
+h2{
+color:#333;
+}
+
+input,select{
+padding:10px;
+margin:10px;
+font-size:16px;
+width:220px;
+}
+
+button{
+padding:12px 20px;
+font-size:16px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1b5e20;
+}
+
+.result{
+margin-top:25px;
+font-size:22px;
+font-weight:bold;
+color:#1b5e20;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Land Area Converter</h2>
+
+<input type="number" id="value" placeholder="Enter Value">
+
+<br>
+
+<select id="from">
+<option value="killa">Killa</option>
+<option value="kanal">Kanal</option>
+<option value="marla">Marla</option>
+<option value="sqyd">Square Yard</option>
+<option value="sqft">Square Feet</option>
+</select>
+
+to
+
+<select id="to">
+<option value="killa">Killa</option>
+<option value="kanal">Kanal</option>
+<option value="marla">Marla</option>
+<option value="sqyd">Square Yard</option>
+<option value="sqft">Square Feet</option>
+</select>
+
+<br>
+
+<button onclick="convert()">Convert</button>
+
+<div class="result" id="result"></div>
+
+<script>
+
+const rates = {
+
+killa:{killa:1, kanal:8, marla:160, sqyd:4840, sqft:43560},
+
+kanal:{killa:1/8, kanal:1, marla:20, sqyd:605, sqft:5439.96},
+
+marla:{killa:1/160, kanal:1/20, marla:1, sqyd:30.222, sqft:272},
+
+sqyd:{killa:1/4840, kanal:1/605, marla:1/30.222, sqyd:1, sqft:9},
+
+sqft:{killa:1/43560, kanal:1/5439.96, marla:1/272, sqyd:1/9, sqft:1}
+
+};
+
+function convert(){
+
+let value = document.getElementById("value").value;
+
+let from = document.getElementById("from").value;
+
+let to = document.getElementById("to").value;
+
+let result = value * rates[from][to];
+
+document.getElementById("result").innerHTML =
+"Result: " + result.toFixed(5);
+
+}
+
+</script>
+
+</body>
+</html>
